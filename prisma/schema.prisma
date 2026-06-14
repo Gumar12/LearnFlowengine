@@ -1,0 +1,65 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum CardType {
+  FLASHCARD
+  QUIZ
+  TERMINAL_PUZZLE
+  FILL_BLANKS
+  SPOT_FLAW
+}
+
+enum ImageStatus {
+  PENDING
+  GENERATING
+  READY
+  FAILED
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  password  String
+  decks     Deck[]
+  createdAt DateTime @default(now())
+}
+
+model Deck {
+  id          String   @id @default(cuid())
+  title       String
+  description String
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  cards       Card[]
+  createdAt   DateTime @default(now())
+
+  @@index([userId, createdAt])
+}
+
+model Card {
+  id             String      @id @default(cuid())
+  deckId         String
+  deck           Deck        @relation(fields: [deckId], references: [id], onDelete: Cascade)
+  type           CardType
+  title          String
+  content        Json
+  imageUrl       String?
+  imagePrompt    String?
+  imageStatus    ImageStatus @default(PENDING)
+  imageError     String?
+  repetitions    Int         @default(0)
+  interval       Int         @default(0)
+  easeFactor     Float       @default(2.5)
+  nextReviewDate DateTime    @default(now())
+  createdAt      DateTime    @default(now())
+
+  @@index([deckId])
+  @@index([nextReviewDate])
+  @@index([imageStatus])
+}

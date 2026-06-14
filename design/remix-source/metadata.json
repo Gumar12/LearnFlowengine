@@ -1,0 +1,8 @@
+{
+  "name": "Remix: LearnFlow Engine",
+  "description": "Zen-Tech адаптивная система интервального обучения (SM-2) сложных ИТ-дисциплин с ИИ-генерацией карточек и визуализаций.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
